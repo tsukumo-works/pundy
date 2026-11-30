@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pundy｜今朝のニュースを、現場の人の"あの日"で読む。</title>
+<meta name="description" content='その日のニュースを入口に、現場で働く人が思い出した"あの日"の実体験を、AIの聞き手がインタビューしてつくったコラムが毎朝届きます。'>
+<meta property="og:type" content="website">
+<meta property="og:title" content='Pundy｜今朝のニュースを、現場の人の"あの日"で読む。'>
+<meta property="og:description" content='その日のニュースを入口に、現場で働く人が思い出した"あの日"の実体験を、AIの聞き手がインタビューしてつくったコラムが毎朝届きます。'>
+<meta property="og:url" content="https://tsukumo-works.github.io/pundy/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2B2470">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<style>
+/* 案C: 雑誌の表紙のように、最初の画面を深い紫一色で埋めて見出しを大きく。見本は横にめくるカード(スマホは指で横に送る)。
+   色: 深い紫の帯＋紙色、金は"あの日"と現場の人。グラデーションは使わない。 */
+:root{--bg:#F3F0E8;--card:#FFFFFF;--ink:#16151C;--muted:#66646E;--line:#E0DCD2;--cover:#2B2470;--on-cover:#F6F3FF;--cover-muted:#C4BEEB;--gold:#F0B44C;--gold-ink:#1F1503;--gold-deep:#9A6512;--accent:#2B2470;--read:#5146C8;--read-ink:#FFFFFF;--talk:#E6AA45;--talk-ink:#1D1404;--sumi:#17161C;--on-sumi:#F4F2EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121117;--card:#1C1B23;--ink:#EDEBF2;--muted:#A4A2AE;--line:#2E2C38;--cover:#1E1950;--on-cover:#F6F3FF;--cover-muted:#B3ACE6;--gold:#F0B44C;--gold-ink:#1F1503;--gold-deep:#F0B44C;--accent:#B3ACE6;--read:#8C80F5;--read-ink:#0F0C26;--talk:#EDB24A;--talk-ink:#1D1404;--sumi:#08080A;--on-sumi:#F4F2EC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121117;--card:#1C1B23;--ink:#EDEBF2;--muted:#A4A2AE;--line:#2E2C38;--cover:#1E1950;--on-cover:#F6F3FF;--cover-muted:#B3ACE6;--gold:#F0B44C;--gold-ink:#1F1503;--gold-deep:#F0B44C;--accent:#B3ACE6;--read:#8C80F5;--read-ink:#0F0C26;--talk:#EDB24A;--talk-ink:#1D1404;--sumi:#08080A;--on-sumi:#F4F2EC;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ph{display:inline-block}
+h1,h2,h3,p,b{word-break:auto-phrase}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;letter-spacing:-.03em;line-height:1}
+.voice{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:900;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+
+.cover{background:var(--cover);color:var(--on-cover);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.logo i{font-style:normal;color:var(--gold)}
+.soon{font-size:12px;font-weight:700;color:var(--cover-muted);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px}
+.hero{padding-block:48px 72px;max-width:900px}
+h1{margin:0;font-weight:900;font-size:clamp(38px,7.4vw,80px);line-height:1.22;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{margin:26px 0 0;font-size:16.5px;line-height:1.95;color:var(--cover-muted);max-width:34em}
+.lead b{color:var(--on-cover)}
+.cta{margin-top:30px;background:var(--gold);color:var(--gold-ink);font-size:16px;padding:17px 32px}
+.sec{padding-block:72px 40px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.sh h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900}
+.sh>span{white-space:nowrap;font-size:12.5px;color:var(--muted)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.qc{scroll-snap-align:start;background:var(--card);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1px var(--line);min-width:0}
+.who{display:flex;flex-wrap:wrap;font-size:22px;font-weight:900;line-height:1.35;color:var(--gold-deep)}
+.tp{font-size:12.5px;color:var(--muted);margin-top:-6px}
+.qc h3{margin:6px 0 0;font-size:25px;line-height:1.5}
+.st{margin:0;font-size:14px;line-height:1.9;color:var(--muted)}
+.tk{margin:auto 0 0;padding-top:14px;border-top:2px solid var(--ink);font-weight:900;font-size:15px;line-height:1.75}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding-block:56px 60px;font-weight:900;font-size:18px}
+.flow span{display:inline-flex;align-items:center;gap:8px}
+.flow .dot{width:12px;height:12px;border-radius:50%;background:var(--talk)}
+.flow .dot.p{background:var(--ink)}
+.flow .dot.r{background:var(--read)}
+.flow .ar{color:var(--muted);font-weight:500}
+.doors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.door{padding-block:56px 60px;display:flex;flex-direction:column;min-width:0}
+.door .in{width:100%;max-width:540px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.door.read{background:var(--read);color:var(--read-ink);align-items:flex-end}
+.door.talk{background:var(--talk);color:var(--talk-ink);align-items:flex-start}
+.verb{font-weight:900;font-size:clamp(64px,11vw,112px);line-height:1;letter-spacing:-.04em}
+.door p{margin:0;font-size:19px;font-weight:700;line-height:1.6;word-break:auto-phrase}
+@media (max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}.door.read,.door.talk{align-items:stretch}.door{padding-block:44px 48px}.flow{font-size:14px;gap:6px}}
+@media (min-width:900px){.sh>span{display:none}}
+.end{background:var(--sumi);color:var(--on-sumi);text-align:center;padding-block:64px 72px}
+.end p{margin:0 0 4px;font-size:clamp(22px,4vw,32px);font-weight:900}
+.end .cta{font-size:17px;padding:18px 44px}
+footer{padding-block:24px 40px;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:640px){.rail{grid-auto-columns:86%}}
+</style>
+</head>
+<body>
+<section class="cover"><div class="wrap">
+  <header class="top"><div class="logo">Pundy<i>.</i></div><span class="soon">準備中</span></header>
+  <div class="hero">
+    <h1><span class="ph">今朝のニュースを、</span><br><span class="ph">現場の人の</span><span class="ph"><em>"あの日"</em>で</span><span class="ph">読む。</span></h1>
+    <p class="lead"><span class="ph">Pundyは、</span><span class="ph"><b>毎朝1本</b>届く</span><span class="ph">コラムです。</span><br><span class="ph">その日のニュースを入口に、</span><span class="ph">現場で働く人が</span><span class="ph">思い出した</span><span class="ph">"あの日"の実体験を、</span><span class="ph">AIの聞き手が</span><span class="ph">インタビューして</span><span class="ph">聞き出したエピソードを</span><span class="ph">元につくった</span><span class="ph">コラムが届きます。</span></p>
+    <a class="btn cta" href="https://tally.so/r/xVYrN5" target="_blank" rel="noopener">始まったら知らせてもらう →</a>
+  </div>
+</div></section>
+<div class="wrap">
+  <section class="sec" style="padding-bottom:0">
+    <div class="sh"><h2><span class="ph">たとえば、</span><span class="ph">こんな"あの日"</span></h2></div>
+    <div class="rail"><article class="qc">
+  <b class="who"><span class="ph">IT企業の</span><span class="ph">グループマネージャー</span></b>
+  <span class="tp">「新人育成とAI」のニュースを読んで</span>
+  <h3 class="voice"><span class="ph">新人に、</span><span class="ph">企画書を</span><span class="ph">AIで書くのを</span><span class="ph">禁止した。</span></h3>
+  <p class="st">最初の企画書は、文字が多くて整っているのに、本人が感じたことが1行もなかった。3か月後、言葉は不器用になった。でも、キーポイントで議論ができるようになった。</p>
+  <p class="tk"><span class="ph">AI臭さを</span><span class="ph">消したかったわけじゃない。</span><span class="ph">自分で理解する</span><span class="ph">筋トレだった。</span></p>
+</article><article class="qc">
+  <b class="who"><span class="ph">共働きしている</span><span class="ph">二児のパパ</span></b>
+  <span class="tp">「共働き家庭の夕方」のニュースを読んで</span>
+  <h3 class="voice"><span class="ph">子どもを動かすには、</span><span class="ph">まず親が</span><span class="ph">動くしかない。</span></h3>
+  <p class="st">平日の夕方は、お風呂、ご飯、寝かしつけ。子どもを動かすには、親がまず強い意志で動き出す必要がある。でも仕事のあとで疲れていて、決めたスケジュールどおりに、そもそも親が動けない。</p>
+  <p class="tk"><span class="ph">夕方が崩れるのは、</span><span class="ph">子どもより先に、</span><span class="ph">親の体力が</span><span class="ph">切れるから。</span></p>
+</article><article class="qc">
+  <b class="who"><span class="ph">会員サービスの</span><span class="ph">マーケター</span></b>
+  <span class="tp">「サブスクの解約」のニュースを読んで</span>
+  <h3 class="voice"><span class="ph">割引しても、</span><span class="ph">解約は</span><span class="ph">減らなかった。</span></h3>
+  <p class="st">年払いの期限切れが集まる時期に、全員へおトクなキャンペーン。継続率は変わらなかった。期限の1か月前、いま遊んでいる人にだけ延長を勧めたら、その人たちだけ継続率がわずかに伸びた。</p>
+  <p class="tk"><span class="ph">「解約を防ぐ」は</span><span class="ph">売り手の都合。</span><span class="ph">続けたい気持ちの</span><span class="ph">瞬間を、</span><span class="ph">後押しする。</span></p>
+</article></div>
+  </section>
+  <div class="flow" aria-label="しくみ">
+    <span><i class="dot"></i>現場の人が話す</span><span class="ar">→</span>
+    <span><i class="dot p"></i>編集部が選ぶ</span><span class="ar">→</span>
+    <span><i class="dot r"></i>毎朝届く</span>
+  </div>
+</div>
+<section class="doors" aria-label="読む人と話す人">
+  <div class="door read"><div class="in">
+    <div class="verb">読む</div>
+    <p><span class="ph">現場の実体験が、</span><br><span class="ph">毎朝届く。</span></p>
+  </div></div>
+  <div class="door talk"><div class="in">
+    <div class="verb">話す</div>
+    <p><span class="ph">あなたの経験を、</span><br><span class="ph">AIの聞き手が</span><span class="ph">言葉にする。</span></p>
+  </div></div>
+</section>
+<section class="end"><div class="wrap">
+  <p><span class="ph">読む人も、</span><span class="ph">話す人も。</span><br><span class="ph">始まったら、</span><span class="ph">お知らせします。</span></p>
+  <a class="btn cta" href="https://tally.so/r/xVYrN5" target="_blank" rel="noopener">始まったら知らせてもらう →</a>
+</div></section>
+<footer>© Pundy</footer>
+
+</body>
+</html>
